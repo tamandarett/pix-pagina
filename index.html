@@ -134,6 +134,10 @@
       border-radius: 8px; cursor: pointer; width: 100%;
       margin: 15px 0 10px 0;
     }
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
 
     #qrcode { display: block; max-width: 100%; border-radius: 8px; padding: 10px; background: white; border: 1px solid var(--border-color); }
 
@@ -144,6 +148,14 @@
     }
 
     footer { width: 100%; text-align: center; color: #A0AEC0; font-size: 13px; padding: 20px 0; margin-top: auto; }
+
+    /* Mensagem de erro / aviso sem borda, apenas texto vermelho */
+    .mensagem-aviso {
+      color: #E53E3E;
+      font-weight: 600;
+      margin-bottom: 20px;
+      display: none; /* oculto por padrão */
+    }
 
     /* VERSÃO MOBILE */
     @media (max-width: 600px) {
@@ -189,7 +201,10 @@
     <h2>Pagamento via Pix</h2>
     <p class="instrucao">Confira os dados abaixo antes de confirmar o pagamento:</p>
 
-    <div id="mensagem-erro" style="color:red; display:none; margin-bottom:20px; font-weight:600;">⚠️ Código Pix inválido.</div>
+    <!-- Mensagem de erro (formato inválido) -->
+    <div id="mensagem-erro" class="mensagem-aviso">⚠️ Código Pix inválido.</div>
+    <!-- Mensagem de segurança (beneficiário não reconhecido) -->
+    <div id="aviso-beneficiario" class="mensagem-aviso">⚠️ O beneficiário não foi identificado corretamente. Não realize o pagamento e entre em contato com a loja.</div>
 
     <div class="conteudo-flex" id="bloco-conteudo">
       <div class="dados-coluna">
@@ -231,30 +246,6 @@
       return null;
     }
 
-    // ==================== DETECÇÃO FLEXÍVEL ====================
-    function identificarBeneficiario(nomeExtraido) {
-      if (!nomeExtraido) return null;
-
-      const nomeLower = nomeExtraido.toLowerCase();
-
-      // Palavras-chave para Tamandaré Tintas
-      if (nomeLower.includes('tamandare') || 
-          nomeLower.includes('tintas') || 
-          nomeLower.includes('mandare')) {
-        return 'Tamandaré Tintas de Indaiatuba LTDA';
-      }
-
-      // Palavras-chave para Marqui & Venturini
-      if (nomeLower.includes('marqui') || 
-          nomeLower.includes('venturini')) {
-        return 'Marqui & Venturini Comércio';
-      }
-
-      // Fallback: retorna o próprio nome extraído (capitalizado)
-      return formatarNome(nomeExtraido);
-    }
-
-    // Formata nome para exibição (capitaliza palavras e ajusta acentos)
     function formatarNome(nomeBruto) {
       if (!nomeBruto) return 'Beneficiário não informado';
       const palavras = nomeBruto.toLowerCase().split(' ');
@@ -274,38 +265,72 @@
     const codigoPixBruto = urlParams.get('codigo');
     const codigoPix = decodeURIComponent(codigoPixBruto || '').trim();
 
-    // Validação inicial (segurança)
+    const erroDiv = document.getElementById('mensagem-erro');
+    const avisoBeneficiarioDiv = document.getElementById('aviso-beneficiario');
+    const botaoCopiar = document.getElementById('btnCopiar');
+    const colunaQR = document.getElementById('coluna-qr');
+
+    // Validação inicial (formato)
     if (!codigoPix || !codigoPix.startsWith("000201")) {
-      document.getElementById('mensagem-erro').style.display = 'block';
+      erroDiv.style.display = 'block';
       document.getElementById('bloco-conteudo').style.display = 'none';
     } else {
-      // Extrai o nome do campo 59
+      // 1. Extrai o nome do recebedor (campo 59)
       const nomeBruto = extrairCampo(codigoPix, '59');
-      
-      // Identifica qual beneficiário (Tamandaré ou Marqui) baseado em palavras-chave
-      const nomeExibicao = identificarBeneficiario(nomeBruto);
-      document.getElementById('beneficiario').textContent = nomeExibicao || 'Beneficiário não identificado';
+      const nomeLower = (nomeBruto || '').toLowerCase();
 
-      // Extrai e exibe o valor
+      // 2. Verifica se o nome corresponde a uma das suas empresas
+      const isTamandare = nomeLower.includes('tamandare') || nomeLower.includes('tintas');
+      const isMarqui = nomeLower.includes('marqui') || nomeLower.includes('venturini');
+      const isBeneficiarioValido = isTamandare || isMarqui;
+
+      // 3. Define o nome a ser exibido (bonitinho)
+      let nomeExibicao;
+      if (isTamandare) {
+        nomeExibicao = 'Tamandaré Tintas de Indaiatuba LTDA';
+      } else if (isMarqui) {
+        nomeExibicao = 'Marqui & Venturini Comércio';
+      } else {
+        nomeExibicao = formatarNome(nomeBruto);
+      }
+      document.getElementById('beneficiario').textContent = nomeExibicao;
+
+      // 4. Extrai e exibe o valor
       const valor = extrairValor(codigoPix);
       document.getElementById('valor').textContent = valor ? `R$ ${valor.replace('.', ',')}` : 'Não identificado';
 
-      // Gera QR Code
-      QRCode.toCanvas(document.getElementById('qrcode'), codigoPix, { width: 200, margin: 2 });
+      // 5. Se o beneficiário for inválido, exibe aviso discreto, desabilita botão e NÃO gera QR Code
+      if (!isBeneficiarioValido) {
+        avisoBeneficiarioDiv.style.display = 'block';
+        botaoCopiar.disabled = true;
+        botaoCopiar.style.opacity = '0.5';
+        botaoCopiar.style.cursor = 'not-allowed';
+        // Não gera o QR Code (coluna permanece vazia)
+        // Opcional: esconder a coluna QR ou apenas não preencher o canvas
+        colunaQR.style.display = 'none'; // esconde completamente
+      } else {
+        // Gera QR Code normalmente
+        QRCode.toCanvas(document.getElementById('qrcode'), codigoPix, { width: 200, margin: 2 });
+      }
     }
 
     // ==================== FUNÇÕES DOS BOTÕES ====================
     function toggleQR() {
       const col = document.getElementById('coluna-qr');
+      // Se a coluna estiver oculta por segurança (beneficiário inválido), não faz nada
+      if (col.style.display === 'none') return;
       col.style.display = (col.style.display === 'flex' || col.style.display === 'block') ? 'none' : 'flex';
     }
 
     function copiarPix() {
+      if (botaoCopiar.disabled) return;
       navigator.clipboard.writeText(codigoPix).then(() => {
-        const btn = document.getElementById('btnCopiar');
-        btn.textContent = 'Copiado!';
-        btn.style.backgroundColor = '#2F855A';
-        setTimeout(() => { btn.textContent = 'Copiar Código Pix'; btn.style.backgroundColor = ''; }, 2000);
+        botaoCopiar.textContent = 'Copiado!';
+        botaoCopiar.style.backgroundColor = '#2F855A';
+        setTimeout(() => { 
+          botaoCopiar.textContent = 'Copiar Código Pix'; 
+          botaoCopiar.style.backgroundColor = '';
+        }, 2000);
       });
     }
   </script>
