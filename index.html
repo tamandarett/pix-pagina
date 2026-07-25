@@ -150,8 +150,8 @@
       body { background-color: #fff; padding: 15px; }
       
       .banner-insta { 
-        border-radius: 15px; /* Retangular arredondado conforme pedido */
-        margin-bottom: 35px; /* Espaço aumentado para o logo */
+        border-radius: 15px;
+        margin-bottom: 35px;
         margin-top: 0;
         padding: 25px 20px;
         justify-content: center;
@@ -231,29 +231,42 @@
       return null;
     }
 
-    // Formata nome do beneficiário (ex: "TAMANDARE TINTAS DE INDAI" -> "Tamandaré Tintas de Indaiatuba")
-    function formatarNomeBeneficiario(nomeBruto) {
-      if (!nomeBruto) return 'Beneficiário não informado';
+    // ==================== DETECÇÃO FLEXÍVEL ====================
+    function identificarBeneficiario(nomeExtraido) {
+      if (!nomeExtraido) return null;
 
-      // Converte para minúsculas e depois capitaliza cada palavra
+      const nomeLower = nomeExtraido.toLowerCase();
+
+      // Palavras-chave para Tamandaré Tintas
+      if (nomeLower.includes('tamandare') || 
+          nomeLower.includes('tintas') || 
+          nomeLower.includes('mandare')) {
+        return 'Tamandaré Tintas de Indaiatuba LTDA';
+      }
+
+      // Palavras-chave para Marqui & Venturini
+      if (nomeLower.includes('marqui') || 
+          nomeLower.includes('venturini')) {
+        return 'Marqui & Venturini Comércio';
+      }
+
+      // Fallback: retorna o próprio nome extraído (capitalizado)
+      return formatarNome(nomeExtraido);
+    }
+
+    // Formata nome para exibição (capitaliza palavras e ajusta acentos)
+    function formatarNome(nomeBruto) {
+      if (!nomeBruto) return 'Beneficiário não informado';
       const palavras = nomeBruto.toLowerCase().split(' ');
       const capitalizadas = palavras.map(palavra => {
-        // Se a palavra for muito curta (ex: "de", "da", "do", "e") mantém minúscula, exceto primeira
         if (palavra.length <= 2 && !['é','á','í','ó','ú'].some(v => palavra.includes(v))) {
           return palavra;
         }
-        // Capitaliza: primeira letra maiúscula, resto minúscula
         return palavra.charAt(0).toUpperCase() + palavra.slice(1);
       });
-
-      // Força algumas correções manuais para nomes com acentuação (ex: TAMANDARE -> Tamandaré)
-      let nomeFormatado = capitalizadas.join(' ');
-      // Substitui "Tamandare" por "Tamandaré" (caso específico)
-      nomeFormatado = nomeFormatado.replace(/\bTamandare\b/gi, 'Tamandaré');
-      // Substitui "Indai" por "Indaiatuba" se vier abreviado? Mas vamos manter o que veio, apenas garantir acentos.
-      // Se quiser, pode adicionar mais regras, mas é opcional.
-
-      return nomeFormatado;
+      let nome = capitalizadas.join(' ');
+      nome = nome.replace(/\bTamandare\b/gi, 'Tamandaré');
+      return nome;
     }
 
     // ==================== LÓGICA PRINCIPAL ====================
@@ -266,12 +279,14 @@
       document.getElementById('mensagem-erro').style.display = 'block';
       document.getElementById('bloco-conteudo').style.display = 'none';
     } else {
-      // Extrai o nome do beneficiário (campo 59)
+      // Extrai o nome do campo 59
       const nomeBruto = extrairCampo(codigoPix, '59');
-      const nomeFormatado = formatarNomeBeneficiario(nomeBruto);
-      document.getElementById('beneficiario').textContent = nomeFormatado || 'Beneficiário não identificado';
+      
+      // Identifica qual beneficiário (Tamandaré ou Marqui) baseado em palavras-chave
+      const nomeExibicao = identificarBeneficiario(nomeBruto);
+      document.getElementById('beneficiario').textContent = nomeExibicao || 'Beneficiário não identificado';
 
-      // Extrai o valor (campo 54)
+      // Extrai e exibe o valor
       const valor = extrairValor(codigoPix);
       document.getElementById('valor').textContent = valor ? `R$ ${valor.replace('.', ',')}` : 'Não identificado';
 
