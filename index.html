@@ -208,35 +208,78 @@
 
   <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.0/build/qrcode.min.js"></script>
   <script>
+    // ==================== UTILITÁRIOS ====================
+    function extrairCampo(codigo, tag) {
+      let i = 0;
+      while (i < codigo.length) {
+        const id = codigo.substring(i, i + 2);
+        const len = parseInt(codigo.substring(i + 2, i + 4), 10);
+        if (isNaN(len)) break;
+        const valor = codigo.substring(i + 4, i + 4 + len);
+        if (id === tag) return valor;
+        i += 4 + len;
+      }
+      return null;
+    }
+
+    function extrairValor(codigo) {
+      const v = extrairCampo(codigo, '54');
+      if (v !== null) {
+        const num = parseFloat(v);
+        if (!isNaN(num)) return num.toFixed(2);
+      }
+      return null;
+    }
+
+    // Formata nome do beneficiário (ex: "TAMANDARE TINTAS DE INDAI" -> "Tamandaré Tintas de Indaiatuba")
+    function formatarNomeBeneficiario(nomeBruto) {
+      if (!nomeBruto) return 'Beneficiário não informado';
+
+      // Converte para minúsculas e depois capitaliza cada palavra
+      const palavras = nomeBruto.toLowerCase().split(' ');
+      const capitalizadas = palavras.map(palavra => {
+        // Se a palavra for muito curta (ex: "de", "da", "do", "e") mantém minúscula, exceto primeira
+        if (palavra.length <= 2 && !['é','á','í','ó','ú'].some(v => palavra.includes(v))) {
+          return palavra;
+        }
+        // Capitaliza: primeira letra maiúscula, resto minúscula
+        return palavra.charAt(0).toUpperCase() + palavra.slice(1);
+      });
+
+      // Força algumas correções manuais para nomes com acentuação (ex: TAMANDARE -> Tamandaré)
+      let nomeFormatado = capitalizadas.join(' ');
+      // Substitui "Tamandare" por "Tamandaré" (caso específico)
+      nomeFormatado = nomeFormatado.replace(/\bTamandare\b/gi, 'Tamandaré');
+      // Substitui "Indai" por "Indaiatuba" se vier abreviado? Mas vamos manter o que veio, apenas garantir acentos.
+      // Se quiser, pode adicionar mais regras, mas é opcional.
+
+      return nomeFormatado;
+    }
+
+    // ==================== LÓGICA PRINCIPAL ====================
     const urlParams = new URLSearchParams(window.location.search);
     const codigoPixBruto = urlParams.get('codigo');
     const codigoPix = decodeURIComponent(codigoPixBruto || '').trim();
 
-    function extrairValor(codigo) {
-      try {
-        let i = 0;
-        while (i < codigo.length) {
-          const id = codigo.substring(i, i + 2);
-          const len = parseInt(codigo.substring(i + 2, i + 4), 10);
-          if (isNaN(len)) break;
-          const valor = codigo.substring(i + 4, i + 4 + len);
-          if (id === '54') return parseFloat(valor).toFixed(2);
-          i += 4 + len;
-        }
-      } catch (e) { console.error(e); }
-      return null;
-    }
-
+    // Validação inicial (segurança)
     if (!codigoPix || !codigoPix.startsWith("000201")) {
       document.getElementById('mensagem-erro').style.display = 'block';
       document.getElementById('bloco-conteudo').style.display = 'none';
     } else {
-      document.getElementById('beneficiario').textContent = codigoPix.includes("TAMANDARETINTAS") ? "Tamandaré Tintas de Indaiatuba LTDA" : "Marqui & Venturini Comércio";
-      const v = extrairValor(codigoPix);
-      document.getElementById('valor').textContent = v ? `R$ ${v.replace('.', ',')}` : 'Não identificado';
+      // Extrai o nome do beneficiário (campo 59)
+      const nomeBruto = extrairCampo(codigoPix, '59');
+      const nomeFormatado = formatarNomeBeneficiario(nomeBruto);
+      document.getElementById('beneficiario').textContent = nomeFormatado || 'Beneficiário não identificado';
+
+      // Extrai o valor (campo 54)
+      const valor = extrairValor(codigoPix);
+      document.getElementById('valor').textContent = valor ? `R$ ${valor.replace('.', ',')}` : 'Não identificado';
+
+      // Gera QR Code
       QRCode.toCanvas(document.getElementById('qrcode'), codigoPix, { width: 200, margin: 2 });
     }
 
+    // ==================== FUNÇÕES DOS BOTÕES ====================
     function toggleQR() {
       const col = document.getElementById('coluna-qr');
       col.style.display = (col.style.display === 'flex' || col.style.display === 'block') ? 'none' : 'flex';
