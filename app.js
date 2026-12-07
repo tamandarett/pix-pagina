@@ -55,7 +55,7 @@ function validarCodigoPix(codigo) {
   if (isNaN(valor) || valor <= 0) return { ok: false, motivo: 'invalido' };
   // 3. Campo 59: nome normalizado (maiúsculas, sem espaços) de uma das lojas.
   const nomeBruto = campos['59'] ? campos['59'].valor : '';
-  const nomeNorm = nomeBruto.toUpperCase().replace(/\s+/g, '');
+  const nomeNorm = nomeBruto.toUpperCase().replace(/[^A-Z0-9]/g, '');
   if (nomeNorm.indexOf('TAMANDARETINTAS') !== 0 && nomeNorm.indexOf('MARQUIVENTURINI') !== 0) {
     return { ok: false, motivo: 'beneficiario' };
   }
@@ -130,7 +130,7 @@ if (erroDecodificacao || !codigoPix) {
   } else {
     // 1. Extrai o nome do recebedor (campo 59)
     const nomeBruto = extrairCampo(codigoPix, '59');
-    const nomeNorm = (nomeBruto || '').toUpperCase().replace(/\s+/g, '');
+    const nomeNorm = (nomeBruto || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 
     // 2. Verifica se o nome corresponde a uma das suas empresas
     const isTamandare = nomeNorm.indexOf('TAMANDARETINTAS') === 0;
