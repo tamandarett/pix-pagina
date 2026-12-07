@@ -3,190 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta name="referrer" content="no-referrer">
   <title>Pagamento Seguro - Tamandaré Tintas</title>
 
   <meta property="og:title" content="Pagamento Seguro - Tamandaré Tintas">
   <meta property="og:description" content="Toque aqui para conferir os dados e copiar o código PIX com segurança.">
-  <meta property="og:image" content="https://tamandarett.github.io/pix-pagina/socialv2.jpg?v=2">
-  <meta property="og:image:width" content="720">
-  <meta property="og:image:height" content="720">
+  <meta property="og:image" content="https://tamandarett.github.io/pix-pagina/bannerpix.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tamandarett.github.io/pix-pagina/">
 
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Pagamento Seguro - Tamandaré Tintas">
   <meta name="twitter:description" content="Toque aqui para conferir os dados e copiar o código PIX com segurança.">
-  <meta name="twitter:image" content="https://tamandarett.github.io/pix-pagina/socialv2.jpg?v=2">
+  <meta name="twitter:image" content="https://tamandarett.github.io/pix-pagina/bannerpix.jpg">
 
   <link rel="shortcut icon" type="image/png" href="favicon.png">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZLLPRZTHKK"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-ZLLPRZTHKK');
-  </script>
-
-  <style>
-    :root {
-      --cor-primaria: #D32F2F;
-      --cor-texto: #2D3748;
-      --cor-fundo: #F4F7F6;
-      --border-color: #E2E8F0;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: var(--cor-fundo);
-      text-align: center;
-      color: var(--cor-texto);
-      margin: 0;
-      padding: 20px;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* BANNER INSTAGRAM (PC) */
-    .banner-insta {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, #833AB4, #C13584, #E1306C, #FD1D1D, #F56040, #FFC837);
-      width: 100%;
-      max-width: 700px;
-      padding: 30px 25px;
-      text-decoration: none;
-      color: white;
-      border-radius: 12px;
-      margin-bottom: -15px; 
-      position: relative;
-      z-index: 1;
-      box-shadow: 0 8px 20px rgba(225, 48, 108, 0.2);
-    }
-
-    .insta-icon {
-      font-size: 35px;
-      margin-right: 20px;
-      border-right: 1px solid rgba(255,255,255,0.4);
-      padding-right: 20px;
-      display: flex;
-      align-items: center;
-    }
-
-    .insta-text {
-      text-align: center;
-    }
-
-    .insta-text b { 
-      display: block; font-size: 14px; text-transform: uppercase; 
-      letter-spacing: 1px; line-height: 1.2; margin-bottom: 2px;
-    }
-    
-    .insta-text span { 
-      font-size: 13px; font-weight: 500; opacity: 0.95; line-height: 1.4;
-    }
-
-    .container {
-      background-color: #fff;
-      padding: 35px 30px;
-      border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-      border: 1px solid var(--border-color);
-      width: 100%;
-      max-width: 700px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 2;
-    }
-
-    .conteudo-flex {
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-between;
-      gap: 30px;
-      margin-top: 20px;
-    }
-
-    .dados-coluna { flex: 1; text-align: left; }
-    .logo { max-width: 180px; margin-bottom: 25px; }
-    h2 { font-weight: 700; font-size: 22px; margin: 0 0 8px 0; }
-    .instrucao { color: #718096; font-size: 15px; margin-bottom: 25px; }
-
-    .destaque {
-      background-color: #F8FAFC; border: 1px solid var(--border-color);
-      padding: 16px; margin: 12px 0; font-size: 15px; border-radius: 8px;
-      font-weight: 600; color: #4A5568;
-    }
-    .destaque span { color: var(--cor-texto); font-weight: 700; display: block; margin-top: 4px; }
-
-    button {
-      padding: 14px 24px; font-size: 16px; font-weight: 600;
-      background-color: var(--cor-primaria); color: white; border: none;
-      border-radius: 8px; cursor: pointer; width: 100%;
-      margin: 15px 0 10px 0;
-    }
-    button:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    #qrcode { display: block; max-width: 100%; border-radius: 8px; padding: 10px; background: white; border: 1px solid var(--border-color); }
-
-    .btn-gaveta {
-      display: none; width: 100%; padding: 12px; background: #f1f5f9;
-      border: 1px solid var(--border-color); border-radius: 8px; font-size: 13px;
-      font-weight: 600; color: #475569; margin-top: 15px;
-    }
-
-    footer { width: 100%; text-align: center; color: #A0AEC0; font-size: 13px; padding: 20px 0; margin-top: auto; }
-
-    /* Mensagem de erro / aviso sem borda, apenas texto vermelho */
-    .mensagem-aviso {
-      color: #E53E3E;
-      font-weight: 600;
-      margin-bottom: 20px;
-      display: none; /* oculto por padrão */
-    }
-
-    /* VERSÃO MOBILE */
-    @media (max-width: 600px) {
-      body { background-color: #fff; padding: 15px; }
-      
-      .banner-insta { 
-        border-radius: 15px;
-        margin-bottom: 35px;
-        margin-top: 0;
-        padding: 25px 20px;
-        justify-content: center;
-      }
-
-      .insta-icon { font-size: 36px; margin-right: 15px; padding-right: 15px; }
-      .insta-text { text-align: center; display: flex; flex-direction: column; align-items: center; }
-      .insta-text b { font-size: 15px; }
-      .insta-text span { font-size: 13px; }
-
-      .container { border: none; box-shadow: none; padding: 10px; width: 100%; }
-      .conteudo-flex { flex-direction: column; gap: 10px; }
-      
-      .qrcode-coluna { display: none; width: 100%; justify-content: center; }
-      #qrcode { margin: 25px auto !important; }
-      
-      .btn-gaveta { display: block; }
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <a href="https://www.instagram.com/tamandare.tintas/" target="_blank" class="banner-insta">
+  <a href="https://www.instagram.com/tamandare.tintas/" target="_blank" rel="noopener noreferrer" class="banner-insta">
     <div class="insta-icon">
       <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
     </div>
@@ -210,8 +52,8 @@
       <div class="dados-coluna">
         <div class="destaque">Beneficiário: <span id="beneficiario">Carregando...</span></div>
         <div class="destaque">Valor: <span id="valor">Carregando...</span></div>
-        <button id="btnCopiar" onclick="copiarPix()">Copiar Código Pix</button>
-        <button type="button" class="btn-gaveta" id="btnGaveta" onclick="toggleQR()">Exibir QR Code para escanear</button>
+        <button id="btnCopiar">Copiar Código Pix</button>
+        <button type="button" class="btn-gaveta" id="btnGaveta">Exibir QR Code para escanear</button>
       </div>
       <div class="qrcode-coluna" id="coluna-qr">
         <canvas id="qrcode"></canvas>
@@ -221,118 +63,7 @@
 
   <footer>© 2026 Tamandaré Tintas. Operação Segura.</footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.0/build/qrcode.min.js"></script>
-  <script>
-    // ==================== UTILITÁRIOS ====================
-    function extrairCampo(codigo, tag) {
-      let i = 0;
-      while (i < codigo.length) {
-        const id = codigo.substring(i, i + 2);
-        const len = parseInt(codigo.substring(i + 2, i + 4), 10);
-        if (isNaN(len)) break;
-        const valor = codigo.substring(i + 4, i + 4 + len);
-        if (id === tag) return valor;
-        i += 4 + len;
-      }
-      return null;
-    }
-
-    function extrairValor(codigo) {
-      const v = extrairCampo(codigo, '54');
-      if (v !== null) {
-        const num = parseFloat(v);
-        if (!isNaN(num)) return num.toFixed(2);
-      }
-      return null;
-    }
-
-    function formatarNome(nomeBruto) {
-      if (!nomeBruto) return 'Beneficiário não informado';
-      const palavras = nomeBruto.toLowerCase().split(' ');
-      const capitalizadas = palavras.map(palavra => {
-        if (palavra.length <= 2 && !['é','á','í','ó','ú'].some(v => palavra.includes(v))) {
-          return palavra;
-        }
-        return palavra.charAt(0).toUpperCase() + palavra.slice(1);
-      });
-      let nome = capitalizadas.join(' ');
-      nome = nome.replace(/\bTamandare\b/gi, 'Tamandaré');
-      return nome;
-    }
-
-    // ==================== LÓGICA PRINCIPAL ====================
-    const urlParams = new URLSearchParams(window.location.search);
-    const codigoPixBruto = urlParams.get('codigo');
-    const codigoPix = decodeURIComponent(codigoPixBruto || '').trim();
-
-    const erroDiv = document.getElementById('mensagem-erro');
-    const avisoBeneficiarioDiv = document.getElementById('aviso-beneficiario');
-    const botaoCopiar = document.getElementById('btnCopiar');
-    const colunaQR = document.getElementById('coluna-qr');
-
-    // Validação inicial (formato)
-    if (!codigoPix || !codigoPix.startsWith("000201")) {
-      erroDiv.style.display = 'block';
-      document.getElementById('bloco-conteudo').style.display = 'none';
-    } else {
-      // 1. Extrai o nome do recebedor (campo 59)
-      const nomeBruto = extrairCampo(codigoPix, '59');
-      const nomeLower = (nomeBruto || '').toLowerCase();
-
-      // 2. Verifica se o nome corresponde a uma das suas empresas
-      const isTamandare = nomeLower.includes('tamandare') || nomeLower.includes('tintas');
-      const isMarqui = nomeLower.includes('marqui') || nomeLower.includes('venturini');
-      const isBeneficiarioValido = isTamandare || isMarqui;
-
-      // 3. Define o nome a ser exibido (bonitinho)
-      let nomeExibicao;
-      if (isTamandare) {
-        nomeExibicao = 'Tamandaré Tintas de Indaiatuba LTDA';
-      } else if (isMarqui) {
-        nomeExibicao = 'Marqui & Venturini Comércio';
-      } else {
-        nomeExibicao = formatarNome(nomeBruto);
-      }
-      document.getElementById('beneficiario').textContent = nomeExibicao;
-
-      // 4. Extrai e exibe o valor
-      const valor = extrairValor(codigoPix);
-      document.getElementById('valor').textContent = valor ? `R$ ${valor.replace('.', ',')}` : 'Não identificado';
-
-      // 5. Se o beneficiário for inválido, exibe aviso discreto, desabilita botão e NÃO gera QR Code
-      if (!isBeneficiarioValido) {
-        avisoBeneficiarioDiv.style.display = 'block';
-        botaoCopiar.disabled = true;
-        botaoCopiar.style.opacity = '0.5';
-        botaoCopiar.style.cursor = 'not-allowed';
-        // Não gera o QR Code (coluna permanece vazia)
-        // Opcional: esconder a coluna QR ou apenas não preencher o canvas
-        colunaQR.style.display = 'none'; // esconde completamente
-      } else {
-        // Gera QR Code normalmente
-        QRCode.toCanvas(document.getElementById('qrcode'), codigoPix, { width: 200, margin: 2 });
-      }
-    }
-
-    // ==================== FUNÇÕES DOS BOTÕES ====================
-    function toggleQR() {
-      const col = document.getElementById('coluna-qr');
-      // Se a coluna estiver oculta por segurança (beneficiário inválido), não faz nada
-      if (col.style.display === 'none') return;
-      col.style.display = (col.style.display === 'flex' || col.style.display === 'block') ? 'none' : 'flex';
-    }
-
-    function copiarPix() {
-      if (botaoCopiar.disabled) return;
-      navigator.clipboard.writeText(codigoPix).then(() => {
-        botaoCopiar.textContent = 'Copiado!';
-        botaoCopiar.style.backgroundColor = '#2F855A';
-        setTimeout(() => { 
-          botaoCopiar.textContent = 'Copiar Código Pix'; 
-          botaoCopiar.style.backgroundColor = '';
-        }, 2000);
-      });
-    }
-  </script>
+  <script src="qrcode.min.js" integrity="sha384-cis6rHaubFFg4u43HmrdI+X3wd2e5Vh2VxFSajC+XXESLbkXR9bnOIcoQBn+kGdc" crossorigin="anonymous"></script>
+  <script src="app.js"></script>
 </body>
 </html>

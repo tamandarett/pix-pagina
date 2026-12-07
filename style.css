@@ -1,0 +1,151 @@
+    :root {
+      --cor-primaria: #D32F2F;
+      --cor-texto: #2D3748;
+      --cor-fundo: #F4F7F6;
+      --border-color: #E2E8F0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--cor-fundo);
+      text-align: center;
+      color: var(--cor-texto);
+      margin: 0;
+      padding: 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* BANNER INSTAGRAM (PC) */
+    .banner-insta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #833AB4, #C13584, #E1306C, #FD1D1D, #F56040, #FFC837);
+      width: 100%;
+      max-width: 700px;
+      padding: 30px 25px;
+      text-decoration: none;
+      color: white;
+      border-radius: 12px;
+      margin-bottom: -15px; 
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 8px 20px rgba(225, 48, 108, 0.2);
+    }
+
+    .insta-icon {
+      font-size: 35px;
+      margin-right: 20px;
+      border-right: 1px solid rgba(255,255,255,0.4);
+      padding-right: 20px;
+      display: flex;
+      align-items: center;
+    }
+
+    .insta-text {
+      text-align: center;
+    }
+
+    .insta-text b { 
+      display: block; font-size: 14px; text-transform: uppercase; 
+      letter-spacing: 1px; line-height: 1.2; margin-bottom: 2px;
+    }
+    
+    .insta-text span { 
+      font-size: 13px; font-weight: 500; opacity: 0.95; line-height: 1.4;
+    }
+
+    .container {
+      background-color: #fff;
+      padding: 35px 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--border-color);
+      width: 100%;
+      max-width: 700px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .conteudo-flex {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      margin-top: 20px;
+    }
+
+    .dados-coluna { flex: 1; text-align: left; }
+    .logo { max-width: 180px; margin-bottom: 25px; }
+    h2 { font-weight: 700; font-size: 22px; margin: 0 0 8px 0; }
+    .instrucao { color: #718096; font-size: 15px; margin-bottom: 25px; }
+
+    .destaque {
+      background-color: #F8FAFC; border: 1px solid var(--border-color);
+      padding: 16px; margin: 12px 0; font-size: 15px; border-radius: 8px;
+      font-weight: 600; color: #4A5568;
+    }
+    .destaque span { color: var(--cor-texto); font-weight: 700; display: block; margin-top: 4px; }
+
+    button {
+      padding: 14px 24px; font-size: 16px; font-weight: 600;
+      background-color: var(--cor-primaria); color: white; border: none;
+      border-radius: 8px; cursor: pointer; width: 100%;
+      margin: 15px 0 10px 0;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    #qrcode { display: block; max-width: 100%; border-radius: 8px; padding: 10px; background: white; border: 1px solid var(--border-color); }
+
+    .btn-gaveta {
+      display: none; width: 100%; padding: 12px; background: #f1f5f9;
+      border: 1px solid var(--border-color); border-radius: 8px; font-size: 13px;
+      font-weight: 600; color: #475569; margin-top: 15px;
+    }
+
+    footer { width: 100%; text-align: center; color: #A0AEC0; font-size: 13px; padding: 20px 0; margin-top: auto; }
+
+    /* Mensagem de erro / aviso sem borda, apenas texto vermelho */
+    .mensagem-aviso {
+      color: #E53E3E;
+      font-weight: 600;
+      margin-bottom: 20px;
+      display: none; /* oculto por padrão */
+    }
+
+    /* VERSÃO MOBILE */
+    @media (max-width: 600px) {
+      body { background-color: #fff; padding: 15px; }
+      
+      .banner-insta { 
+        border-radius: 15px;
+        margin-bottom: 35px;
+        margin-top: 0;
+        padding: 25px 20px;
+        justify-content: center;
+      }
+
+      .insta-icon { font-size: 36px; margin-right: 15px; padding-right: 15px; }
+      .insta-text { text-align: center; display: flex; flex-direction: column; align-items: center; }
+      .insta-text b { font-size: 15px; }
+      .insta-text span { font-size: 13px; }
+
+      .container { border: none; box-shadow: none; padding: 10px; width: 100%; }
+      .conteudo-flex { flex-direction: column; gap: 10px; }
+      
+      .qrcode-coluna { display: none; width: 100%; justify-content: center; }
+      #qrcode { margin: 25px auto !important; }
+      
+      .btn-gaveta { display: block; }
+    }
